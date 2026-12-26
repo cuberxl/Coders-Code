@@ -1,0 +1,190 @@
+/* ============================================================
+   折叠框 :::type[标题]
+   type ∈ { info, success, warning, error }
+   ============================================================ */
+
+.markdown-body .lg-callout {
+  margin: 1.1rem 0;
+  border: 1px solid #e5e5e6;
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* --- summary 通用 --- */
+.markdown-body .lg-callout > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  font-size: 14px;
+  border-bottom: 1px solid transparent;
+  list-style: none;
+  user-select: none;
+}
+
+.markdown-body .lg-callout > summary::-webkit-details-marker {
+  display: none;
+}
+
+.markdown-body .lg-callout[open] > summary {
+  border-bottom-color: #e5e5e6;
+}
+
+/* 折叠箭头 */
+.markdown-body .lg-callout > summary::after {
+  content: '▾';
+  margin-left: auto;
+  font-size: 11px;
+  color: #9aa0a6;
+  transition: transform 0.15s;
+}
+
+.markdown-body .lg-callout[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+/* 圆形图标 */
+.markdown-body .lg-callout .lg-icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.markdown-body .lg-callout .lg-icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.markdown-body .lg-callout .lg-title {
+  font-weight: 600;
+}
+
+/* 内容区 */
+.markdown-body .lg-callout > .lg-body {
+  padding: 0.85rem 1rem;
+  font-size: 14px;
+}
+
+.markdown-body .lg-callout > .lg-body > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-body .lg-callout > .lg-body > *:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------- info：蓝 ---------------- */
+.markdown-body .lg-callout.lg-info {
+  border-left-color: #2f80ed;
+  background: #f7f9ff;
+}
+.markdown-body .lg-callout.lg-info > summary {
+  background: #eef3ff;
+  color: #1d4ed8;
+}
+.markdown-body .lg-callout.lg-info .lg-icon {
+  background: #2f80ed;
+}
+
+/* ---------------- success：绿 ---------------- */
+.markdown-body .lg-callout.lg-success {
+  border-left-color: #27ae60;
+  background: #f6fbf7;
+}
+.markdown-body .lg-callout.lg-success > summary {
+  background: #edf8f0;
+  color: #1e874b;
+}
+.markdown-body .lg-callout.lg-success .lg-icon {
+  background: #27ae60;
+}
+
+/* ---------------- warning：黄 ---------------- */
+.markdown-body .lg-callout.lg-warning {
+  border-left-color: #f2b824;
+  background: #fffdf5;
+}
+.markdown-body .lg-callout.lg-warning > summary {
+  background: #fef8e3;
+  color: #946200;
+}
+.markdown-body .lg-callout.lg-warning .lg-icon {
+  background: #f2b824;
+  color: #fff;
+}
+
+/* ---------------- error：红 ---------------- */
+.markdown-body .lg-callout.lg-error {
+  border-left-color: #eb5757;
+  background: #fff8f8;
+}
+.markdown-body .lg-callout.lg-error > summary {
+  background: #fdeeee;
+  color: #c0392b;
+}
+.markdown-body .lg-callout.lg-error .lg-icon {
+  background: #eb5757;
+}
+
+/* ============================================================
+   标签页（同一个折叠框内多个代码版本）
+   ============================================================ */
+
+.markdown-body .lg-tabs {
+  margin: 0.2rem 0;
+}
+
+.markdown-body .lg-tabbar {
+  display: flex;
+  gap: 1.4rem;
+  padding: 0 0.2rem;
+  border-bottom: 1px solid #e5e5e6;
+  margin-bottom: 0.7rem;
+}
+
+.markdown-body .lg-tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0.45rem 0.1rem;
+  margin-bottom: -1px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.markdown-body .lg-tab:hover {
+  color: #374151;
+}
+
+.markdown-body .lg-tab.is-active {
+  color: #111827;
+  border-bottom-color: #111827;
+}
+
+.markdown-body .lg-tab:focus-visible {
+  outline: 2px solid #2f80ed;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.markdown-body .lg-tabpanel > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-body .lg-tabpanel > *:last-child {
+  margin-bottom: 0;
+}
+

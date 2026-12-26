@@ -1,18 +1,244 @@
+<!-- MathJax 配置 -->
 <script>
-window.MathJax = {
+  window.MathJax = {
     tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
+      inlineMath: [
+        ['$', '$'],
+        ['\\(', '\\)']
+      ],
+      displayMath: [
+        ['$$', '$$'],
+        ['\\[', '\\]']
+      ],
+      processEscapes: true
     },
     options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      skipHtmlTags: [
+        'script',
+        'noscript',
+        'style',
+        'textarea',
+        'pre',
+        'code'
+      ]
     }
-};
+  };
 </script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-<script>
-  mermaid.initialize({ startOnLoad: true });
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
+
+<!-- Mermaid 库 -->
+<script
+  src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"
+  defer>
+</script>
+
+<!-- Mermaid 与折叠代码的样式 -->
+<style>
+  .markdown-body .mermaid {
+    box-sizing: border-box;
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    text-align: center;
+    background: #f8fbff;
+    border: 1px solid #d6e4ff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.04);
+  }
+
+  .markdown-body .mermaid svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .markdown-body .mermaid .node rect {
+    fill: #eaf2ff !important;
+    stroke: #1e40af !important;
+    stroke-width: 1.5px !important;
+  }
+
+  .markdown-body .mermaid .nodeLabel,
+  .markdown-body .mermaid .label {
+    color: #1e3a8a !important;
+    fill: #1e3a8a !important;
+  }
+
+  .markdown-body .mermaid .edgePath .path {
+    stroke: #1e40af !important;
+    stroke-width: 2px;
+  }
+
+  .markdown-body .mermaid marker path {
+    fill: #1e40af !important;
+    stroke: #1e40af !important;
+  }
+
+  /* 代码高亮配色（Atom One Light） */
+  .markdown-body .highlighter-rouge .highlight,
+  .markdown-body pre.highlight {
+    background: #ffffff;
+    border: 1px solid #e5e5e6;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+
+  .markdown-body .highlight pre,
+  .markdown-body .highlight code {
+    background: transparent;
+    color: #383a42;
+    font-family: Consolas, "Cascadia Mono", "SFMono-Regular", "Liberation Mono", Menlo, monospace;
+    font-size: 13.5px;
+    line-height: 1.55;
+    letter-spacing: 0.2px;
+  }
+
+  /* 注释、预处理指令、字符串 —— 绿 */
+  .markdown-body .highlight .c,
+  .markdown-body .highlight .c1,
+  .markdown-body .highlight .cm,
+  .markdown-body .highlight .cs,
+  .markdown-body .highlight .cd,
+  .markdown-body .highlight .cp,
+  .markdown-body .highlight .cpf,
+  .markdown-body .highlight .s,
+  .markdown-body .highlight .s1,
+  .markdown-body .highlight .s2,
+  .markdown-body .highlight .se,
+  .markdown-body .highlight .sc,
+  .markdown-body .highlight .sb,
+  .markdown-body .highlight .sd {
+    color: #50a14f;
+    font-style: normal;
+  }
+
+  /* 关键字、类型、宏 —— 紫 */
+  .markdown-body .highlight .k,
+  .markdown-body .highlight .kd,
+  .markdown-body .highlight .kn,
+  .markdown-body .highlight .kr,
+  .markdown-body .highlight .kt,
+  .markdown-body .highlight .kc,
+  .markdown-body .highlight .kr,
+  .markdown-body .highlight .nc,
+  .markdown-body .highlight .nn,
+  .markdown-body .highlight .nt,
+  .markdown-body .highlight .no,
+  .markdown-body .highlight .nv,
+  .markdown-body .highlight .nd,
+  .markdown-body .highlight .na {
+    color: #a626a4;
+    font-weight: normal;
+  }
+
+  /* 数字与常量 —— 棕 */
+  .markdown-body .highlight .m,
+  .markdown-body .highlight .mi,
+  .markdown-body .highlight .mf,
+  .markdown-body .highlight .mh,
+  .markdown-body .highlight .il,
+  .markdown-body .highlight .mo {
+    color: #b76b01;
+  }
+
+  /* 函数名 —— 蓝 */
+  .markdown-body .highlight .nf,
+  .markdown-body .highlight .fm,
+  .markdown-body .highlight .nb {
+    color: #4078f2;
+  }
+
+  /* 运算符 —— 蓝（One Light 风格） */
+  .markdown-body .highlight .o,
+  .markdown-body .highlight .ow {
+    color: #4078f2;
+    font-weight: normal;
+  }
+
+  /* 普通标识符与标点 —— 深灰 */
+  .markdown-body .highlight .n,
+  .markdown-body .highlight .p,
+  .markdown-body .highlight .nx {
+    color: #383a42;
+  }
+</style>
+
+<!-- Mermaid 代码块转换与渲染 -->
+<script>
+  document.addEventListener('DOMContentLoaded', async function () {
+    const mermaidBlocks = Array.from(
+      document.querySelectorAll('.language-mermaid')
+    ).filter(function (element) {
+      return !element.parentElement ||
+        !element.parentElement.closest('.language-mermaid');
+    });
+
+    mermaidBlocks.forEach(function (block) {
+      const container =
+        block.closest('.highlighter-rouge') ||
+        block.closest('pre') ||
+        block;
+
+      const source =
+        container.querySelector('pre code') ||
+        (block.matches('code') ? block : null) ||
+        block;
+
+      const diagram = document.createElement('div');
+      diagram.className = 'mermaid';
+      diagram.textContent = source.textContent.trim();
+
+      container.replaceWith(diagram);
+    });
+
+    const diagrams = document.querySelectorAll(
+      '.markdown-body .mermaid'
+    );
+
+    if (diagrams.length === 0) return;
+
+    if (!window.mermaid) {
+      console.error('Mermaid 加载失败，请检查 CDN 或网络连接。');
+      return;
+    }
+
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      securityLevel: 'strict',
+      themeVariables: {
+        fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif',
+        fontSize: '16px',
+        background: '#f8fbff',
+        primaryColor: '#eaf2ff',
+        primaryTextColor: '#1e3a8a',
+        primaryBorderColor: '#1e40af',
+        lineColor: '#1e40af',
+        secondaryColor: '#eaf2ff',
+        tertiaryColor: '#eaf2ff',
+        edgeLabelBackground: '#ffffff'
+      },
+      flowchart: {
+        curve: 'basis',
+        nodeSpacing: 45,
+        rankSpacing: 60,
+        padding: 16
+      }
+    });
+
+    try {
+      await window.mermaid.run({ nodes: diagrams });
+    } catch (error) {
+      console.error('Mermaid 图表渲染失败：', error);
+    }
+  });
+</script>
+
+<!-- :::info[标题] 折叠框 -->
+<link rel="stylesheet" href="{{ '/assets/css/foldable.css?v=6' | relative_url }}">
+<script src="{{ '/assets/js/foldable.js?v=6' | relative_url }}" defer></script>
