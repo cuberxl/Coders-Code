@@ -1,0 +1,47 @@
+name: auto-index
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-index
+  cancel-in-progress: true
+
+jobs:
+  index:
+    # bot 自己提交触发的运行直接跳过，避免循环
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 生成首页目录、目录页与搜索索引
+        run: node tools/gen-index.js
+
+      - name: 静态检查
+        run: node tools/check-site.js
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.md Luogu/index.md Codeforces/index.md assets/search-index.json
+          if git diff --staged --quiet; then
+            echo "目录无变化，跳过提交"
+          else
+            git commit -m "chore: 自动更新首页目录与搜索索引 [skip ci]"
+            git push
+          fi
