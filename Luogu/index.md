@@ -8,7 +8,7 @@
 
 #### 洛谷题解
 
-> 共 51 篇题解，按题号排列，点击题目进入对应题解。
+> 共 50 篇题解，按题号排列，点击题目进入对应题解。
 
 | 题目 | 难度 |
 | :--- | :--- |
@@ -58,7 +58,6 @@
 | [P9749 \[CSP-J 2023\] 公路](https://cuberxl.github.io/Coders-Code/Luogu/P9749) | 普及- |
 | [P10975 Mondriaan's Dream / 蒙德里安的梦想](https://cuberxl.github.io/Coders-Code/Luogu/P10975) | 提高+/省选- |
 | [P7075 \[CSP-S 2020\]](https://cuberxl.github.io/Coders-Code/Luogu/P11229) | 普及- |
-| [P12345 \[测试\] 自动更新验证](https://cuberxl.github.io/Coders-Code/Luogu/P12345) | 普及 |
 | [P14361 \[CSP-S 2025\] 社团招新](https://cuberxl.github.io/Coders-Code/Luogu/P14361) | 普及 |
 | [P14362 \[CSP-S 2025\] 道路修复](https://cuberxl.github.io/Coders-Code/Luogu/P14362) | 提高 |
 | [P14357 \[CSP-J 2025\] 拼数](https://cuberxl.github.io/Coders-Code/Luogu/P14537) | 普及- |

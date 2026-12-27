@@ -67,14 +67,13 @@
 | 洛谷 | [P9749 \[CSP-J 2023\] 公路](https://cuberxl.github.io/Coders-Code/Luogu/P9749) | 普及- |
 | 洛谷 | [P10975 Mondriaan's Dream / 蒙德里安的梦想](https://cuberxl.github.io/Coders-Code/Luogu/P10975) | 提高+/省选- |
 | 洛谷 | [P7075 \[CSP-S 2020\]](https://cuberxl.github.io/Coders-Code/Luogu/P11229) | 普及- |
-| 洛谷 | [P12345 \[测试\] 自动更新验证](https://cuberxl.github.io/Coders-Code/Luogu/P12345) | 普及 |
 | 洛谷 | [P14361 \[CSP-S 2025\] 社团招新](https://cuberxl.github.io/Coders-Code/Luogu/P14361) | 普及 |
 | 洛谷 | [P14362 \[CSP-S 2025\] 道路修复](https://cuberxl.github.io/Coders-Code/Luogu/P14362) | 提高 |
 | 洛谷 | [P14357 \[CSP-J 2025\] 拼数](https://cuberxl.github.io/Coders-Code/Luogu/P14537) | 普及- |
 | 洛谷 | [P17722 \[SCP-S 2026\] 档案 / file](https://cuberxl.github.io/Coders-Code/Luogu/P17772) | 普及 |
 | Codeforces | [CF1144G Two Merged Sequences](https://cuberxl.github.io/Coders-Code/Codeforces/CF1144G) | Rated 2400 |
 
-共收录 **52** 篇题解。
+共收录 **51** 篇题解。
 
 <!-- TABLE:END -->
 
