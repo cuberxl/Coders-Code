@@ -97,9 +97,10 @@ if (fs.existsSync(homePath)) {
   const startMarker = '<!-- TABLE:START -->';
   const endMarker = '<!-- TABLE:END -->';
   if (home.includes(startMarker) && home.includes(endMarker)) {
+    // 注释与表格之间必须留空行，否则 kramdown 不会把 | 行识别成表格
     home = home.replace(
       new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`),
-      `${startMarker}\n${table}\n${endMarker}`
+      `${startMarker}\n\n${table}\n\n${endMarker}`
     );
     fs.writeFileSync(homePath, home, 'utf8');
   }
